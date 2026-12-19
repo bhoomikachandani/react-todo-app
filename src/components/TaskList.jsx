@@ -1,10 +1,10 @@
 function TaskList({ tasks, onDeleteTask }){
     return(
         <ul>
-            {tasks.map((task, index) => (
-                <li key={index}>
-                    {task}
-                    <button onClick={() => onDeleteTask(index)}>Delete</button>
+            {tasks.map((task) => (
+                <li key={task.id}>
+                    {task.text}
+                    <button onClick={() => onDeleteTask(task.id)}>Delete</button>
                 </li>
             ))}
         </ul>

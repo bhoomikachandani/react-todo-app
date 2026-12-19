@@ -6,11 +6,19 @@ import TaskList from "./components/TaskList";
 function App(){
   const [tasks, setTasks] = useState([]);
   const addTask = (newTask) => {
-    setTasks(prevTasks => [...prevTasks, newTask]);
+    const taskObject = {
+      id: Date.now(),
+      text: newTask,
+      completed: false
+    } 
+    setTasks(prevTasks => [...prevTasks, taskObject]);
   }
-  const deleteTask = (index) => {
-    setTasks(prevTasks => prevTasks.filter((_,i) => i !== index));
+  const deleteTask = (id) => {
+    setTasks(prevTasks => prevTasks.filter(task => task.id !== id));
   }
+  // const toggleTask = (id) => {
+  //   setTasks(prevTasks)
+  // }
 
   return(
     <>
